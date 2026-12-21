@@ -2,3 +2,4 @@
 header,#hud{backdrop-filter:blur(10px);background:linear-gradient(135deg,#08121ee8,#152c45a8);border:1px solid #ffffff24;border-radius:16px}header{margin:12px}
 button{background:linear-gradient(160deg,#28425a,#101b2d);box-shadow:0 5px 16px #0006,inset 0 1px #ffffff25}button:active{transform:scale(.96);background:#176b83}
 @media(max-width:520px){header{padding:9px;margin:6px}header strong{font-size:18px}header small{max-width:160px}#hud{padding:9px;right:6px}#speed{font-size:24px}footer{padding:8px;gap:6px}button{min-width:0;flex:1;padding:16px 6px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}footer{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
