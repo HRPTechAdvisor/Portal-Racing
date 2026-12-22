@@ -1,0 +1,10 @@
+'use strict';
+const {test,before,after}=require('node:test');const assert=require('node:assert/strict');const {createServer}=require('../server.cjs');
+let server,base;
+before(async()=>{server=createServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));base='http://127.0.0.1:'+server.address().port});
+after(async()=>{await new Promise(resolve=>server.close(resolve))});
+test('health endpoint',async()=>{const r=await fetch(base+'/health');assert.equal(r.status,200);assert.deepEqual(await r.json(),{status:'ok'})});
+test('game served with security headers',async()=>{const r=await fetch(base);assert.equal(r.status,200);assert.match(await r.text(),/Portal Racing/);assert.equal(r.headers.get('x-content-type-options'),'nosniff')});
+test('private files not exposed',async()=>{assert.equal((await fetch(base+'/server.cjs')).status,404)});
+test('unsupported method rejected',async()=>{assert.equal((await fetch(base+'/',{method:'POST'})).status,405)});
+test('engine served',async()=>{assert.equal((await fetch(base+'/engine.js')).status,200)});
