@@ -1,0 +1,13 @@
+{
+  "name": "portal-racing",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test",
+    "lint": "node --check engine.js && node --check server.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
